@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>박재홍 소개</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #dceeff 0%, #ede8ff 55%, #ffdff2 100%);
+      font-family: 'Noto Sans KR', sans-serif;
+      color: #222;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 60px 20px 170px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* ── 중앙 배경: 3D 카툰 지휘자 ── */
+    .bg-conductor {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 62vmin;
+      height: 62vmin;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+      opacity: 0.30;
+    }
+
+    /* ── 하단 배경: 3D 카툰 음악 기호 ── */
+    .bg-music-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 140px;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+    }
+
+    /* ── 카드 ── */
+    .card {
+      position: relative;
+      z-index: 1;
+      max-width: 480px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.80);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 22px;
+      padding: 48px 40px;
+      box-shadow: 0 10px 40px rgba(120, 90, 200, 0.13);
+    }
+
+    header {
+      border-bottom: 1px solid #e4e0f0;
+      padding-bottom: 28px;
+      margin-bottom: 32px;
+    }
+
+    h1 { font-size: 2.2rem; font-weight: 700; margin: 0 0 10px; }
+
+    .intro { font-size: 0.95rem; color: #666; margin: 0; font-weight: 300; }
+
+    h2 {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #aaa;
+      margin: 0 0 16px;
+    }
+
+    ul { list-style: none; }
+
+    li {
+      font-size: 1rem;
+      padding: 10px 0;
+      border-bottom: 1px solid #f0eef8;
+      color: #333;
+    }
+
+    li:last-child { border-bottom: none; }
+    li::before { content: '— '; color: #bbb; }
+  </style>
+</head>
+<body>
+
+  <!-- ── 3D 카툰 지휘자 SVG ── -->
+  <svg class="bg-conductor" viewBox="0 0 200 320" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="faceGrad" cx="38%" cy="32%" r="62%">
+        <stop offset="0%" stop-color="#FFE0BC"/>
+        <stop offset="100%" stop-color="#D4956A"/>
+      </radialGradient>
+      <linearGradient id="jacketGrad" x1="0%" y1="0%" x2="80%" y2="100%">
+        <stop offset="0%" stop-color="#3B4F8C"/>
+        <stop offset="100%" stop-color="#1A2540"/>
+      </linearGradient>
+      <linearGradient id="jacketLight" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#4C63A8"/>
+        <stop offset="100%" stop-color="#2C3E6B"/>
+      </linearGradient>
+      <linearGradient id="trouserGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#253050"/>
+        <stop offset="100%" stop-color="#10192E"/>
+      </linearGradient>
+      <linearGradient id="batonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FFFDE7"/>
+        <stop offset="100%" stop-color="#F9A825"/>
+      </linearGradient>
+      <linearGradient id="shoeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#333"/>
+        <stop offset="100%" stop-color="#111"/>
+      </linearGradient>
+      <filter id="condShadow" x="-15%" y="-10%" width="130%" height="130%">
+        <feDropShadow dx="4" dy="5" stdDeviation="4" flood-color="#0003"/>
+      </filter>
+    </defs>
+
+    <g filter="url(#condShadow)">
+
+      <!-- 머리카락 -->
+      <path d="M80,24 Q100,10 120,24 Q118,13 100,11 Q82,11 80,24 Z"
+            fill="#2C1810" stroke="#111" stroke-width="1.2"/>
+
+      <!-- 얼굴 -->
+      <circle cx="100" cy="33" r="21" fill="url(#faceGrad)" stroke="#111" stroke-width="2.2"/>
+      <!-- 얼굴 하이라이트 -->
+      <ellipse cx="91" cy="26" rx="8" ry="5" fill="white" opacity="0.22" transform="rotate(-20,91,26)"/>
+
+      <!-- 눈썹 -->
+      <path d="M90,26 Q94,23 98,25" stroke="#5C3A1E" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <path d="M102,25 Q106,23 110,26" stroke="#5C3A1E" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+
+      <!-- 눈 -->
+      <ellipse cx="93" cy="31" rx="3.2" ry="3.5" fill="#1a1a1a"/>
+      <ellipse cx="107" cy="31" rx="3.2" ry="3.5" fill="#1a1a1a"/>
+      <circle cx="94.4" cy="29.5" r="1.1" fill="white"/>
+      <circle cx="108.4" cy="29.5" r="1.1" fill="white"/>
+
+      <!-- 미소 -->
+      <path d="M93,40 Q100,46 107,40" stroke="#B06040" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+      <!-- 볼터치 -->
+      <ellipse cx="86" cy="38" rx="5.5" ry="3.2" fill="#FFB0A0" opacity="0.55"/>
+      <ellipse cx="114" cy="38" rx="5.5" ry="3.2" fill="#FFB0A0" opacity="0.55"/>
+
+      <!-- 목 -->
+      <rect x="94" y="52" width="12" height="11" rx="3" fill="#D4956A" stroke="#111" stroke-width="1.5"/>
+
+      <!-- 흰 셔츠 가슴 -->
+      <path d="M91,62 L100,59 L109,62 L107,90 L93,90 Z" fill="white" stroke="#ddd" stroke-width="1.2"/>
+
+      <!-- 나비넥타이 -->
+      <path d="M95,64 L100,67 L105,64 L103,61 L100,63.5 L97,61 Z" fill="#111" stroke="#333" stroke-width="0.8"/>
+      <circle cx="100" cy="65" r="2" fill="#333"/>
+
+      <!-- 재킷 왼쪽 -->
+      <path d="M62,64 Q76,59 91,62 L89,142 Q74,148 60,142 Z"
+            fill="url(#jacketGrad)" stroke="#111" stroke-width="2.2"/>
+      <!-- 재킷 왼쪽 라펠 하이라이트 -->
+      <path d="M63,70 Q72,65 80,68 L79,110 Q70,115 62,110 Z" fill="url(#jacketLight)" opacity="0.5"/>
+
+      <!-- 재킷 오른쪽 -->
+      <path d="M138,64 Q124,59 109,62 L111,142 Q126,148 140,142 Z"
+            fill="url(#jacketGrad)" stroke="#111" stroke-width="2.2"/>
+      <path d="M137,70 Q128,65 120,68 L121,110 Q130,115 138,110 Z" fill="url(#jacketLight)" opacity="0.5"/>
+
+      <!-- 라펠 (접힌 깃) -->
+      <path d="M91,62 L100,59 L100,105 L89,142" fill="#4A60A0" stroke="#111" stroke-width="1.5"/>
+      <path d="M109,62 L100,59 L100,105 L111,142" fill="#4A60A0" stroke="#111" stroke-width="1.5"/>
+
+      <!-- 연미복 꼬리 왼쪽 -->
+      <path d="M60,142 L44,194 L65,188 L78,158 Z"
+            fill="url(#jacketGrad)" stroke="#111" stroke-width="2"/>
+      <!-- 연미복 꼬리 오른쪽 -->
+      <path d="M140,142 L156,194 L135,188 L122,158 Z"
+            fill="url(#jacketGrad)" stroke="#111" stroke-width="2"/>
+
+      <!-- 왼팔 외곽 (그림자) -->
+      <path d="M63,78 Q38,112 32,144" stroke="#111" stroke-width="14" stroke-linecap="round" fill="none" opacity="0.25"/>
+      <!-- 왼팔 -->
+      <path d="M63,78 Q38,112 32,144" stroke="url(#jacketLight)" stroke-width="12" stroke-linecap="round" fill="none"/>
+      <path d="M63,78 Q38,112 32,144" stroke="#2C3E6B" stroke-width="12" stroke-linecap="round" fill="none" opacity="0.8"/>
+      <!-- 왼손 -->
+      <circle cx="30" cy="147" r="9" fill="#D4956A" stroke="#111" stroke-width="2"/>
+      <ellipse cx="27" cy="144" rx="4" ry="2.5" fill="white" opacity="0.25" transform="rotate(-20,27,144)"/>
+
+      <!-- 오른팔 외곽 (그림자) -->
+      <path d="M137,78 Q163,55 178,32" stroke="#111" stroke-width="14" stroke-linecap="round" fill="none" opacity="0.25"/>
+      <!-- 오른팔 -->
+      <path d="M137,78 Q163,55 178,32" stroke="url(#jacketLight)" stroke-width="12" stroke-linecap="round" fill="none"/>
+      <path d="M137,78 Q163,55 178,32" stroke="#2C3E6B" stroke-width="12" stroke-linecap="round" fill="none" opacity="0.8"/>
+      <!-- 오른손 -->
+      <circle cx="180" cy="30" r="9" fill="#D4956A" stroke="#111" stroke-width="2"/>
+      <ellipse cx="177" cy="27" rx="4" ry="2.5" fill="white" opacity="0.25" transform="rotate(-20,177,27)"/>
+
+      <!-- 지휘봉 -->
+      <line x1="184" y1="24" x2="200" y2="4" stroke="url(#batonGrad)" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="200" cy="4" r="4" fill="#F9A825" stroke="#B8860B" stroke-width="1.2"/>
+      <ellipse cx="198" cy="2.5" rx="1.8" ry="1" fill="white" opacity="0.5"/>
+
+      <!-- 바지 -->
+      <path d="M78,180 L74,262 L94,262 L100,222 L106,262 L126,262 L122,180 Z"
+            fill="url(#trouserGrad)" stroke="#111" stroke-width="2"/>
+      <!-- 바지 하이라이트 (왼) -->
+      <path d="M80,182 L76,240 Q82,238 84,235 L88,182 Z" fill="white" opacity="0.07"/>
+
+      <!-- 구두 왼쪽 -->
+      <ellipse cx="82" cy="265" rx="15" ry="7.5" fill="url(#shoeGrad)" stroke="#111" stroke-width="1.5"/>
+      <ellipse cx="78" cy="261" rx="6" ry="2.8" fill="white" opacity="0.18" transform="rotate(-12,78,261)"/>
+      <!-- 구두 오른쪽 -->
+      <ellipse cx="118" cy="265" rx="15" ry="7.5" fill="url(#shoeGrad)" stroke="#111" stroke-width="1.5"/>
+      <ellipse cx="114" cy="261" rx="6" ry="2.8" fill="white" opacity="0.18" transform="rotate(-12,114,261)"/>
+
+    </g>
+  </svg>
+
+  <!-- ── 3D 카툰 음악 기호 띠 ── -->
+  <svg class="bg-music-bar" viewBox="0 0 1200 140" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet">
+    <defs>
+      <linearGradient id="goldG" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#FFE566"/>
+        <stop offset="100%" stop-color="#B8860B"/>
+      </linearGradient>
+      <linearGradient id="purpleG" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#C39BD3"/>
+        <stop offset="100%" stop-color="#6C3483"/>
+      </linearGradient>
+      <linearGradient id="redG" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#FF8E8E"/>
+        <stop offset="100%" stop-color="#C0392B"/>
+      </linearGradient>
+      <linearGradient id="tealG" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#52D9CC"/>
+        <stop offset="100%" stop-color="#16A085"/>
+      </linearGradient>
+      <linearGradient id="blueG" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#85C1E9"/>
+        <stop offset="100%" stop-color="#2471A3"/>
+      </linearGradient>
+      <linearGradient id="pinkG" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#F1948A"/>
+        <stop offset="100%" stop-color="#943126"/>
+      </linearGradient>
+    </defs>
+
+    <!-- 높은음자리표 (대, 금색) x=60 -->
+    <text x="57" y="128" font-size="112" font-family="Georgia,serif" fill="#7A5800" opacity="0.55">𝄞</text>
+    <text x="55" y="126" font-size="112" font-family="Georgia,serif" fill="url(#goldG)" stroke="#7A5800" stroke-width="1.2" opacity="0.80">𝄞</text>
+    <ellipse cx="96" cy="58" rx="15" ry="8" fill="white" opacity="0.28" transform="rotate(-18,96,58)"/>
+
+    <!-- 음표 ♩ (소, 빨강) x=200 -->
+    <text x="197" y="120" font-size="62" font-family="Georgia,serif" fill="#7B1A1A" opacity="0.55">♩</text>
+    <text x="195" y="118" font-size="62" font-family="Georgia,serif" fill="url(#redG)" stroke="#7B1A1A" stroke-width="1.2" opacity="0.80">♩</text>
+    <ellipse cx="211" cy="88" rx="9" ry="5" fill="white" opacity="0.30" transform="rotate(-15,211,88)"/>
+
+    <!-- 이중음표 ♫ (중, 청록) x=295 -->
+    <text x="292" y="122" font-size="78" font-family="Georgia,serif" fill="#0B5345" opacity="0.55">♫</text>
+    <text x="290" y="120" font-size="78" font-family="Georgia,serif" fill="url(#tealG)" stroke="#0B5345" stroke-width="1.2" opacity="0.80">♫</text>
+    <ellipse cx="317" cy="74" rx="11" ry="6" fill="white" opacity="0.30" transform="rotate(-15,317,74)"/>
+
+    <!-- 낮은음자리표 (대, 보라) x=415 -->
+    <text x="412" y="120" font-size="96" font-family="Georgia,serif" fill="#4A235A" opacity="0.55">𝄢</text>
+    <text x="410" y="118" font-size="96" font-family="Georgia,serif" fill="url(#purpleG)" stroke="#4A235A" stroke-width="1.2" opacity="0.80">𝄢</text>
+    <ellipse cx="447" cy="62" rx="13" ry="7" fill="white" opacity="0.28" transform="rotate(-18,447,62)"/>
+
+    <!-- 음표 ♪ (소, 파랑) x=535 -->
+    <text x="532" y="120" font-size="66" font-family="Georgia,serif" fill="#154360" opacity="0.55">♪</text>
+    <text x="530" y="118" font-size="66" font-family="Georgia,serif" fill="url(#blueG)" stroke="#154360" stroke-width="1.2" opacity="0.80">♪</text>
+    <ellipse cx="549" cy="84" rx="9" ry="5" fill="white" opacity="0.30" transform="rotate(-15,549,84)"/>
+
+    <!-- 높은음자리표 (중, 금색) x=630 -->
+    <text x="627" y="124" font-size="90" font-family="Georgia,serif" fill="#7A5800" opacity="0.55">𝄞</text>
+    <text x="625" y="122" font-size="90" font-family="Georgia,serif" fill="url(#goldG)" stroke="#7A5800" stroke-width="1.2" opacity="0.80">𝄞</text>
+    <ellipse cx="659" cy="66" rx="12" ry="7" fill="white" opacity="0.28" transform="rotate(-18,659,66)"/>
+
+    <!-- 이중음표 ♬ (소, 핑크) x=740 -->
+    <text x="737" y="118" font-size="62" font-family="Georgia,serif" fill="#7B1A1A" opacity="0.55">♬</text>
+    <text x="735" y="116" font-size="62" font-family="Georgia,serif" fill="url(#pinkG)" stroke="#7B1A1A" stroke-width="1.2" opacity="0.80">♬</text>
+    <ellipse cx="756" cy="84" rx="9" ry="5" fill="white" opacity="0.30" transform="rotate(-15,756,84)"/>
+
+    <!-- 음표 ♩ (중, 청록) x=840 -->
+    <text x="837" y="122" font-size="78" font-family="Georgia,serif" fill="#0B5345" opacity="0.55">♩</text>
+    <text x="835" y="120" font-size="78" font-family="Georgia,serif" fill="url(#tealG)" stroke="#0B5345" stroke-width="1.2" opacity="0.80">♩</text>
+    <ellipse cx="858" cy="74" rx="11" ry="6" fill="white" opacity="0.30" transform="rotate(-15,858,74)"/>
+
+    <!-- 낮은음자리표 (소, 보라) x=935 -->
+    <text x="932" y="116" font-size="78" font-family="Georgia,serif" fill="#4A235A" opacity="0.55">𝄢</text>
+    <text x="930" y="114" font-size="78" font-family="Georgia,serif" fill="url(#purpleG)" stroke="#4A235A" stroke-width="1.2" opacity="0.80">𝄢</text>
+    <ellipse cx="963" cy="68" rx="10" ry="5" fill="white" opacity="0.28" transform="rotate(-18,963,68)"/>
+
+    <!-- 이중음표 ♫ (소, 청록) x=1030 -->
+    <text x="1027" y="116" font-size="62" font-family="Georgia,serif" fill="#0B5345" opacity="0.55">♫</text>
+    <text x="1025" y="114" font-size="62" font-family="Georgia,serif" fill="url(#tealG)" stroke="#0B5345" stroke-width="1.2" opacity="0.80">♫</text>
+    <ellipse cx="1047" cy="84" rx="8" ry="4.5" fill="white" opacity="0.30" transform="rotate(-15,1047,84)"/>
+
+    <!-- 음표 ♪ (대, 파랑) x=1118 -->
+    <text x="1115" y="126" font-size="84" font-family="Georgia,serif" fill="#154360" opacity="0.55">♪</text>
+    <text x="1113" y="124" font-size="84" font-family="Georgia,serif" fill="url(#blueG)" stroke="#154360" stroke-width="1.2" opacity="0.80">♪</text>
+    <ellipse cx="1140" cy="70" rx="12" ry="6" fill="white" opacity="0.30" transform="rotate(-15,1140,70)"/>
+
+  </svg>
+
+  <!-- ── 카드 ── -->
+  <div class="card">
+    <header>
+      <h1>박재홍</h1>
+      <p class="intro">비전고등학교 음악교사</p>
+    </header>
+    <section>
+      <h2>좋아하는 것</h2>
+      <ul>
+        <li>오케스트라</li>
+        <li>음악영화</li>
+        <li>음악 교육</li>
+      </ul>
+    </section>
+  </div>
+
+</body>
+</html>
