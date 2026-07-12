@@ -1,0 +1,13 @@
+# 비밀 환경변수 파일 (Supabase 키 등) — 절대 GitHub에 올리지 않음
+.env
+.env.*
+!.env.example
+
+# Supabase CLI 임시 파일 (올릴 필요 없음)
+supabase/.temp/
+.branches
+.temp
+
+# OS / 에디터 부산물
+.DS_Store
+Thumbs.db
