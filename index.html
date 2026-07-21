@@ -4,14 +4,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>비전뮤직</title>
+
+  <!-- 음표 파비콘 (인라인 SVG — 외부 파일 불필요) -->
+  <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0818'/%3E%3Cg fill='%23d4a94f'%3E%3Cellipse cx='20' cy='45' rx='9' ry='6.5' transform='rotate(-18 20 45)'/%3E%3Cellipse cx='43' cy='39' rx='9' ry='6.5' transform='rotate(-18 43 39)'/%3E%3Crect x='26.5' y='16' width='4' height='29'/%3E%3Crect x='49.5' y='10' width='4' height='29'/%3E%3Cpath d='M26.5 16 53.5 10v9L26.5 25z'/%3E%3C/g%3E%3C/svg%3E">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;800&family=Cormorant+Garamond:wght@500;600&display=swap');
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; background: #0d0d1f; }
 
     /* ── Hero ── */
-    .hero { position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #0a0818; }
-    .hero-poster { display: block; width: 100%; max-width: 760px; height: auto; }
+    /* 텍스트는 HTML로 렌더링하고, 이미지는 그림(오케스트라) 부분만 사용합니다.
+       글자가 박히지 않은 새 이미지로 교체할 때는 .hero-art img 의
+       object-position 만 조정하면 됩니다. */
+    .hero { position: relative; min-height: 100vh; display: flex; flex-direction: column; align-items: center; overflow: hidden; background: #0a0818; }
+    .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 55% at 50% 6%, rgba(120,150,220,0.22), transparent 70%); pointer-events: none; }
+    .hero-text { position: relative; z-index: 2; text-align: center; padding: clamp(3.5rem, 9vh, 7rem) 24px 0; max-width: 900px; }
+    .hero-brand { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: clamp(2.6rem, 8vw, 5.2rem); line-height: 1; letter-spacing: 0.05em; background: linear-gradient(180deg, #f4dfa8 0%, #d4a94f 55%, #b8862f 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-divider { width: min(340px, 70%); height: 1px; margin: 1.4rem auto 1.5rem; background: linear-gradient(90deg, transparent, rgba(212,169,79,0.85), transparent); }
+    .hero-role { font-size: clamp(0.7rem, 1.6vw, 0.85rem); font-weight: 400; letter-spacing: 0.22em; color: #cfd4e4; margin-bottom: 1.5rem; }
+    .hero-name { font-size: clamp(2.6rem, 8.5vw, 5rem); font-weight: 800; color: #fff; letter-spacing: 0.02em; line-height: 1.05; text-shadow: 0 2px 30px rgba(90,120,200,0.45); display: flex; align-items: center; justify-content: center; gap: clamp(0.5rem, 2vw, 1.1rem); }
+    .name-note { width: 0.42em; height: 0.42em; flex: none; color: #d4a94f; opacity: 0.9; }
+    .name-note.right { transform: scaleX(-1); }
+    .hero-tagline { font-size: clamp(0.9rem, 2.2vw, 1.15rem); font-weight: 300; color: #c8cee0; margin-top: 1.2rem; }
+    .hero-art { position: relative; z-index: 1; width: 100%; max-width: 860px; margin-top: auto; }
+    .hero-art img { display: block; width: 100%; height: clamp(340px, 58vh, 660px); object-fit: cover; object-position: center 78%; }
+    .hero-art::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, #0a0818 0%, transparent 22%); pointer-events: none; }
 
     /* ── Interests ── */
     .interests { background: #f5f5f7; padding: 110px 24px; }
@@ -63,9 +81,37 @@
 ══════════════════════════════════════════════════════ -->
 <section class="hero">
 
-  <!-- 메인 포스터 이미지 (VISION MUSIC) -->
-  <img class="hero-poster" src="hero.jpg"
-       alt="비전뮤직 · 비전고등학교 음악교사 — 음악으로 학생들의 삶을 풍요롭게 하는 교사">
+  <!-- 텍스트 레이어 (HTML) -->
+  <div class="hero-text">
+    <p class="hero-brand">VISION MUSIC</p>
+    <div class="hero-divider"></div>
+    <p class="hero-role">MUSIC TEACHER · 비전고등학교</p>
+    <h1 class="hero-name">
+      <!-- 좌측 음표 장식 -->
+      <svg class="name-note" viewBox="0 0 32 32" aria-hidden="true">
+        <g fill="currentColor">
+          <ellipse cx="11" cy="24" rx="7" ry="5.2" transform="rotate(-18 11 24)"/>
+          <rect x="16" y="4" width="3" height="20"/>
+          <path d="M19 4c6 2.5 9 6 8.5 11.5C27 11 23.5 8.5 19 7.5z"/>
+        </g>
+      </svg>
+      <span>비전뮤직</span>
+      <!-- 우측 음표 장식 (좌우 반전) -->
+      <svg class="name-note right" viewBox="0 0 32 32" aria-hidden="true">
+        <g fill="currentColor">
+          <ellipse cx="11" cy="24" rx="7" ry="5.2" transform="rotate(-18 11 24)"/>
+          <rect x="16" y="4" width="3" height="20"/>
+          <path d="M19 4c6 2.5 9 6 8.5 11.5C27 11 23.5 8.5 19 7.5z"/>
+        </g>
+      </svg>
+    </h1>
+    <p class="hero-tagline">음악으로 학생들의 삶을 풍요롭게 하는 교사</p>
+  </div>
+
+  <!-- 그림 레이어 -->
+  <div class="hero-art">
+    <img src="hero.jpg" alt="오케스트라를 지휘하는 음악교사 일러스트">
+  </div>
 </section>
 
 <!-- ══════════════════════════════════════════════════════
@@ -206,8 +252,9 @@
         <p class="footer-item-value">비전고등학교</p>
       </div>
       <div>
-        <p class="footer-item-label">전화</p>
-        <a href="tel:[삭제된 연락처]" class="footer-item-value">[삭제된 연락처]</a>
+        <p class="footer-item-label">학교 홈페이지</p>
+        <a href="http://vision.cnehs.kr" class="footer-item-value"
+           target="_blank" rel="noopener noreferrer">vision.cnehs.kr</a>
       </div>
       <div>
         <p class="footer-item-label">이메일</p>
