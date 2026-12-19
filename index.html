@@ -71,6 +71,7 @@
     a.footer-item-value { color: #2997ff; text-decoration: none; }
     a.footer-item-value:hover { text-decoration: underline; }
     .footer-copy { font-size: 0.75rem; font-weight: 300; color: #3a3a3c; }
+    .visit-count { font-size: 0.8rem; font-weight: 400; color: #a1a1a6; margin-bottom: 0.8rem; }
     @media (max-width: 640px) { .interest-grid { grid-template-columns: 1fr; } .footer-contact { flex-direction: column; gap: 1.8rem; } }
   </style>
 </head>
@@ -260,6 +261,7 @@
         <a href="mailto:darling-01@hanmail.net" class="footer-item-value">darling-01@hanmail.net</a>
       </div>
     </div>
+    <p class="visit-count" id="visitCount" hidden></p>
     <p class="footer-copy">© 2026 비전뮤직 &nbsp;·&nbsp; 비전고등학교 음악교사</p>
   </div>
 </footer>
@@ -323,6 +325,28 @@
       submitBtn.textContent = '문의 보내기';
     }
   });
+
+  // ── 방문자 수 ── 같은 브라우저는 하루(한국 시간)에 한 번만 셉니다.
+  // 서버에 문제가 있으면 숫자를 표시하지 않고 조용히 넘어갑니다.
+  (async function () {
+    const today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+    let last = null;
+    try { last = localStorage.getItem('visitDay'); } catch (e) {}
+    try {
+      const res = await fetch(SUPABASE_URL + '/rest/v1/rpc/record_visit', {
+        method: 'POST',
+        headers: { 'apikey': SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ is_new: last !== today })
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+      try { localStorage.setItem('visitDay', today); } catch (e) {}
+      const el = document.getElementById('visitCount');
+      el.textContent = '방문자  오늘 ' + Number(data.today).toLocaleString('ko-KR') +
+        ' · 전체 ' + Number(data.total).toLocaleString('ko-KR');
+      el.hidden = false;
+    } catch (e) {}
+  })();
 })();
 </script>
 

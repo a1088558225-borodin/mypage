@@ -14,3 +14,5 @@ Thumbs.db
 
 .vercel
 .env*
+# 예시 파일은 올려도 됨 (실제 값 없음) — 반드시 위의 .env* 보다 아래에 둘 것
+!.env.example
